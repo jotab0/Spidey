@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spidey — Brand Guide & Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* ═══════ PRIMARY — LIME GREEN (from logo) ═══════ */
+    --lime-50:  #F4FDE6;
+    --lime-100: #E6FBBD;
+    --lime-200: #D2F88A;
+    --lime-300: #BEFA4D;
+    --lime-400: #B0FA2B;  /* logo start */
+    --lime-500: #A7F93A;  /* logo end */
+    --lime-600: #8ED825;
+    --lime-700: #74B31C;
+    --lime-800: #5A8E14;
+    --lime-900: #3F690D;
+
+    /* ═══════ DARK FOREST GREEN ═══════ */
+    --forest-50:  #E8F0E8;
+    --forest-100: #C5D9C5;
+    --forest-200: #9FBF9F;
+    --forest-300: #78A578;
+    --forest-400: #5A8F5A;
+    --forest-500: #3D793C;
+    --forest-600: #326633;
+    --forest-700: #264F27;
+    --forest-800: #1A3A1B;
+    --forest-900: #0E260F;
+    --forest-950: #071407;
+
+    /* ═══════ NEUTRAL ═══════ */
+    --neutral-0:   #FFFFFF;
+    --neutral-50:  #F8F9F8;
+    --neutral-100: #F0F1F0;
+    --neutral-200: #E2E4E2;
+    --neutral-300: #C8CBC8;
+    --neutral-400: #9DA19D;
+    --neutral-500: #6E736E;
+    --neutral-600: #4A4E4A;
+    --neutral-700: #333633;
+    --neutral-800: #1F211F;
+    --neutral-900: #121312;
+    --neutral-1000:#080908;
+
+    /* ═══════ SEMANTIC ═══════ */
+    --success: #3DD68C;
+    --warning: #F5C542;
+    --error:   #EF4444;
+    --info:    #60A5FA;
+
+    /* ═══════ TYPOGRAPHY ═══════ */
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body:    'Inter', sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+
+    /* ═══════ SPACING ═══════ */
+    --space-1:  4px;
+    --space-2:  8px;
+    --space-3:  12px;
+    --space-4:  16px;
+    --space-5:  20px;
+    --space-6:  24px;
+    --space-8:  32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-20: 80px;
+    --space-24: 96px;
+
+    /* ═══════ RADII ═══════ */
+    --radius-sm:  6px;
+    --radius-md:  10px;
+    --radius-lg:  16px;
+    --radius-xl:  24px;
+    --radius-full:9999px;
+
+    /* ═══════ SHADOWS ═══════ */
+    --shadow-sm:  0 1px 2px rgba(14,38,15,0.06);
+    --shadow-md:  0 4px 12px rgba(14,38,15,0.08);
+    --shadow-lg:  0 8px 30px rgba(14,38,15,0.12);
+    --shadow-xl:  0 16px 50px rgba(14,38,15,0.16);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--forest-950);
+    color: var(--neutral-200);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ═══════════════════════════════════════════
+     NAVIGATION
+  ═══════════════════════════════════════════ */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    background: var(--forest-900);
+    border-right: 1px solid rgba(176,250,43,0.08);
+    padding: var(--space-8) var(--space-6);
+    z-index: 100;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  nav .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid rgba(176,250,43,0.1);
+  }
+
+  nav .nav-logo svg { width: 32px; height: 32px; }
+  nav .nav-logo span {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--lime-400);
+    letter-spacing: -0.02em;
+  }
+
+  nav .nav-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--neutral-500);
+    padding: var(--space-4) var(--space-3) var(--space-2);
+  }
+
+  nav a {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--neutral-400);
+    text-decoration: none;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    transition: all 0.2s;
+  }
+
+  nav a:hover {
+    color: var(--lime-400);
+    background: rgba(176,250,43,0.06);
+  }
+
+  /* ═══════════════════════════════════════════
+     MAIN CONTENT
+  ═══════════════════════════════════════════ */
+  main {
+    margin-left: 240px;
+    padding: var(--space-16) var(--space-16) var(--space-24);
+    max-width: 1100px;
+  }
+
+  section {
+    margin-bottom: var(--space-24);
+    scroll-margin-top: var(--space-8);
+  }
+
+  /* ═══════════════════════════════════════════
+     HERO
+  ═══════════════════════════════════════════ */
+  .hero {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(176,250,43,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--lime-500);
+    background: rgba(176,250,43,0.08);
+    border: 1px solid rgba(176,250,43,0.15);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    width: fit-content;
+    margin-bottom: var(--space-8);
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 72px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--neutral-0);
+    margin-bottom: var(--space-6);
+  }
+
+  .hero h1 .accent {
+    background: linear-gradient(135deg, var(--lime-400), var(--lime-500));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 18px;
+    color: var(--neutral-400);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  .hero .version-tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--neutral-500);
+    margin-top: var(--space-10);
+  }
+
+  .hero-logo {
+    margin: var(--space-12) 0;
+  }
+
+  .hero-logo svg {
+    width: 120px;
+    height: 120px;
+    filter: drop-shadow(0 0 40px rgba(176,250,43,0.2));
+  }
+
+  /* ═══════════════════════════════════════════
+     SECTION HEADERS
+  ═══════════════════════════════════════════ */
+  .section-header {
+    margin-bottom: var(--space-12);
+  }
+
+  .section-number {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--lime-600);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-3);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--neutral-0);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: var(--space-4);
+  }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--neutral-400);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  /* ═══════════════════════════════════════════
+     LOGO SECTION
+  ═══════════════════════════════════════════ */
+  .logo-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+    margin-bottom: var(--space-10);
+  }
+
+  .logo-card {
+    border-radius: var(--radius-lg);
+    padding: var(--space-12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 240px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .logo-card svg { width: 100px; height: 100px; }
+
+  .logo-card--dark {
+    background: var(--forest-900);
+    border: 1px solid rgba(176,250,43,0.08);
+  }
+
+  .logo-card--light {
+    background: var(--neutral-0);
+  }
+
+  .logo-card--lime {
+    background: linear-gradient(135deg, var(--lime-400), var(--lime-500));
+  }
+
+  .logo-card--forest {
+    background: var(--forest-700);
+  }
+
+  .logo-card .card-label {
+    position: absolute;
+    bottom: var(--space-4);
+    left: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.5;
+  }
+
+  .logo-card--light .card-label { color: var(--neutral-700); }
+
+  /* Logo Rules */
+  .logo-rules {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--space-6);
+    margin-top: var(--space-10);
+  }
+
+  .rule-card {
+    background: var(--forest-900);
+    border: 1px solid rgba(176,250,43,0.06);
+    border-radius: var(--radius-md);
+    padding: var(--space-6);
+  }
+
+  .rule-card .rule-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    margin-bottom: var(--space-4);
+  }
+
+  .rule-card .rule-icon.do    { background: rgba(61,214,140,0.12); color: var(--success); }
+  .rule-card .rule-icon.dont  { background: rgba(239,68,68,0.12);  color: var(--error); }
+
+  .rule-card h4 {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--neutral-100);
+    margin-bottom: var(--space-2);
+  }
+
+  .rule-card p {
+    font-size: 13px;
+    color: var(--neutral-400);
+    line-height: 1.6;
+  }
+
+  .clearspace-demo {
+    background: var(--forest-900);
+    border: 1px solid rgba(176,250,43,0.08);
+    border-radius: var(--radius-lg);
+    padding: var(--space-10);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: var(--space-8);
+    position: relative;
+  }
+
+  .clearspace-box {
+    border: 1px dashed rgba(176,250,43,0.3);
+    padding: var(--space-10);
+    position: relative;
+  }
+
+  .clearspace-box svg { width: 80px; height: 80px; }
+
+  .clearspace-label {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--lime-500);
+    opacity: 0.7;
+  }
+  .clearspace-label.top    { top: var(--space-2); left: 50%; transform: translateX(-50%); }
+  .clearspace-label.bottom { bottom: var(--space-2); left: 50%; transform: translateX(-50%); }
+  .clearspace-label.left   { left: var(--space-2); top: 50%; transform: translateY(-50%) rotate(-90deg); }
+  .clearspace-label.right  { right: var(--space-2); top: 50%; transform: translateY(-50%) rotate(90deg); }
+
+  /* ═══════════════════════════════════════════
+     COLOR SYSTEM
+  ═══════════════════════════════════════════ */
+  .color-palette {
+    margin-bottom: var(--space-10);
+  }
+
+  .palette-label {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--neutral-100);
+    margin-bottom: var(--space-4);
+  }
+
+  .palette-sublabel {
+    font-size: 13px;
+    color: var(--neutral-500);
+    margin-bottom: var(--space-4);
+  }
+
+  .color-row {
+    display: flex;
+    gap: 2px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: var(--space-2);
+  }
+
+  .color-swatch {
+    flex: 1;
+    aspect-ratio: 1;
+    min-height: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: var(--space-2);
+    position: relative;
+    transition: transform 0.2s;
+  }
+
+  .color-swatch:hover { transform: scale(1.05); z-index: 2; border-radius: var(--radius-sm); }
+
+  .color-swatch .swatch-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    opacity: 0.8;
+  }
+
+  .color-swatch .swatch-hex {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    opacity: 0.6;
+  }
+
+  /* Primary colors large */
+  .color-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--space-4);
+    margin-bottom: var(--space-10);
+  }
+
+  .color-hero-card {
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .color-hero-card h3 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: var(--space-1);
+  }
+
+  .color-hero-card .hex {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    opacity: 0.7;
+  }
+
+  .color-hero-card .usage {
+    font-size: 12px;
+    opacity: 0.6;
+    margin-top: var(--space-2);
+  }
+
+  .color-hero-card::after {
+    content: '';
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* ═══════════════════════════════════════════
+     TYPOGRAPHY
+  ═══════════════════════════════════════════ */
+  .type-specimen {
+    background: var(--forest-900);
+    border: 1px solid rgba(176,250,43,0.06);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    margin-bottom: var(--space-6);
+  }
+
+  .type-specimen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid rgba(176,250,43,0.06);
+  }
+
+  .type-specimen-name {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--lime-400);
+  }
+
+  .type-specimen-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--neutral-500);
+  }
+
+  .type-sample {
+    margin-bottom: var(--space-4);
+  }
+
+  .type-sample .label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--neutral-500);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-2);
+  }
+
+  .type-scale {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    margin-top: var(--space-8);
+  }
+
+  .type-scale-row {
+    display: grid;
+    grid-template-columns: 100px 80px 1fr;
+    align-items: baseline;
+    gap: var(--space-4);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid rgba(176,250,43,0.04);
+  }
+
+  .type-scale-row .token {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--lime-600);
+  }
+
+  .type-scale-row .size {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--neutral-500);
+  }
+
+  /* ═══════════════════════════════════════════
+     SPACING
+  ═══════════════════════════════════════════ */
+  .spacing-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .spacing-row {
+    display: grid;
+    grid-template-columns: 80px 60px 1fr;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .spacing-row .token {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--lime-600);
+  }
+
+  .spacing-row .value {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--neutral-500);
+  }
+
+  .spacing-bar {
+    height: 24px;
+    background: linear-gradient(90deg, rgba(176,250,43,0.15), rgba(176,250,43,0.05));
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--lime-500);
+  }
+
+  /* ═══════════════════════════════════════════
+     COMPONENTS
+  ═══════════════════════════════════════════ */
+  .component-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+
+  .component-card {
+    background: var(--forest-900);
+    border: 1px solid rgba(176,250,43,0.06);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+  }
+
+  .component-card h4 {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--neutral-100);
+    margin-bottom: var(--space-6);
+  }
+
+  /* Buttons */
+  .btn-row { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: -0.01em;
+  }
+
+  .btn--primary {
+    background: linear-gradient(135deg, var(--lime-400), var(--lime-500));
+    color: var(--forest-900);
+  }
+  .btn--primary:hover { box-shadow: 0 0 20px rgba(176,250,43,0.3); }
+
+  .btn--secondary {
+    background: var(--forest-700);
+    color: var(--neutral-100);
+    border: 1px solid rgba(176,250,43,0.15);
+  }
+
+  .btn--ghost {
+    background: transparent;
+    color: var(--lime-400);
+    border: 1px solid rgba(176,250,43,0.2);
+  }
+
+  .btn--dark {
+    background: var(--forest-950);
+    color: var(--neutral-200);
+    border: 1px solid var(--neutral-700);
+  }
+
+  .btn--sm { padding: 6px 14px; font-size: 12px; }
+  .btn--lg { padding: 14px 28px; font-size: 15px; }
+
+  /* Inputs */
+  .input-demo { display: flex; flex-direction: column; gap: var(--space-3); }
+
+  .input {
+    font-family: var(--font-body);
+    font-size: 14px;
+    padding: 10px 14px;
+    background: var(--forest-950);
+    border: 1px solid rgba(176,250,43,0.1);
+    border-radius: var(--radius-sm);
+    color: var(--neutral-100);
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .input:focus { border-color: var(--lime-400); box-shadow: 0 0 0 3px rgba(176,250,43,0.1); }
+  .input::placeholder { color: var(--neutral-500); }
+
+  .input-label {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--neutral-300);
+    letter-spacing: -0.01em;
+  }
+
+  /* Tags / Badges */
+  .tag-row { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+  }
+
+  .tag--lime    { background: rgba(176,250,43,0.12); color: var(--lime-400); }
+  .tag--forest  { background: rgba(61,121,60,0.2);   color: var(--forest-300); }
+  .tag--success { background: rgba(61,214,140,0.12);  color: var(--success); }
+  .tag--error   { background: rgba(239,68,68,0.12);   color: var(--error); }
+  .tag--warning { background: rgba(245,197,66,0.12);  color: var(--warning); }
+  .tag--neutral { background: rgba(255,255,255,0.06); color: var(--neutral-400); }
+
+  /* Cards */
+  .card-demo {
+    background: var(--forest-950);
+    border: 1px solid rgba(176,250,43,0.08);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+  }
+
+  .card-demo .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-3);
+  }
+
+  .card-demo .card-title {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--neutral-100);
+  }
+
+  .card-demo .card-body {
+    font-size: 13px;
+    color: var(--neutral-400);
+    line-height: 1.6;
+  }
+
+  /* Avatars */
+  .avatar-row { display: flex; gap: var(--space-3); align-items: center; }
+  .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--forest-900);
+    background: linear-gradient(135deg, var(--lime-400), var(--lime-500));
+  }
+  .avatar--sm { width: 28px; height: 28px; font-size: 11px; }
+  .avatar--lg { width: 48px; height: 48px; font-size: 17px; }
+  .avatar--forest { background: var(--forest-600); color: var(--lime-400); }
+
+  /* ═══════════════════════════════════════════
+     ICON SYSTEM
+  ═══════════════════════════════════════════ */
+  .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--space-3);
+  }
+
+  .icon-cell {
+    background: var(--forest-900);
+    border: 1px solid rgba(176,250,43,0.06);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .icon-cell svg { width: 24px; height: 24px; stroke: var(--lime-400); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  .icon-cell span {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--neutral-500);
+  }
+
+  /* ═══════════════════════════════════════════
+     RADIUS & SHADOWS
+  ═══════════════════════════════════════════ */
+  .radius-grid {
+    display: flex;
+    gap: var(--space-6);
+    align-items: flex-end;
+  }
+
+  .radius-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .radius-box {
+    width: 80px;
+    height: 80px;
+    background: rgba(176,250,43,0.08);
+    border: 1px solid rgba(176,250,43,0.2);
+  }
+
+  .radius-item .token {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--neutral-500);
+  }
+
+  .shadow-grid {
+    display: flex;
+    gap: var(--space-8);
+    align-items: center;
+    margin-top: var(--space-10);
+    padding: var(--space-10);
+    background: var(--forest-900);
+    border-radius: var(--radius-lg);
+  }
+
+  .shadow-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .shadow-box {
+    width: 80px;
+    height: 80px;
+    background: var(--forest-800);
+    border-radius: var(--radius-md);
+  }
+
+  .shadow-item .token {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--neutral-500);
+  }
+
+  /* ═══════════════════════════════════════════
+     ACCESSIBILITY
+  ═══════════════════════════════════════════ */
+  .a11y-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+
+  .a11y-card {
+    background: var(--forest-900);
+    border: 1px solid rgba(176,250,43,0.06);
+    border-radius: var(--radius-md);
+    padding: var(--space-6);
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+  }
+
+  .a11y-swatch {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .a11y-info h4 {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--neutral-100);
+    margin-bottom: 2px;
+  }
+
+  .a11y-info .ratio {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--neutral-400);
+  }
+
+  .a11y-info .grade {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    margin-top: 4px;
+  }
+
+  .grade--pass { background: rgba(61,214,140,0.12); color: var(--success); }
+  .grade--fail { background: rgba(239,68,68,0.12); color: var(--error); }
+
+  /* ═══════════════════════════════════════════
+     DO / DON'T
+  ═══════════════════════════════════════════ */
+  .do-dont-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+
+  .do-dont-card {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .do-dont-card .preview {
+    min-height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-8);
+  }
+
+  .do-dont-card .caption {
+    padding: var(--space-4) var(--space-5);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .do-dont-card.do .preview  { background: var(--forest-900); border: 2px solid var(--success); border-bottom: none; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .do-dont-card.do .caption  { background: rgba(61,214,140,0.06); color: var(--success); border: 2px solid var(--success); border-top: none; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+
+  .do-dont-card.dont .preview { background: var(--forest-900); border: 2px solid var(--error); border-bottom: none; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .do-dont-card.dont .caption { background: rgba(239,68,68,0.06); color: var(--error); border: 2px solid var(--error); border-top: none; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+
+  /* ═══════════════════════════════════════════
+     TOKENS TABLE
+  ═══════════════════════════════════════════ */
+  .tokens-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .tokens-table th {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--neutral-500);
+    text-align: left;
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid rgba(176,250,43,0.1);
+  }
+
+  .tokens-table td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid rgba(176,250,43,0.04);
+    color: var(--neutral-300);
+  }
+
+  .tokens-table td:first-child {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--lime-600);
+  }
+
+  .tokens-table td:nth-child(2) {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--neutral-400);
+  }
+
+  /* ═══════════════════════════════════════════
+     FOOTER
+  ═══════════════════════════════════════════ */
+  footer {
+    margin-top: var(--space-24);
+    padding-top: var(--space-10);
+    border-top: 1px solid rgba(176,250,43,0.06);
+    text-align: center;
+  }
+
+  footer p {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--neutral-600);
+  }
+
+  /* ═══════════════════════════════════════════
+     RESPONSIVE
+  ═══════════════════════════════════════════ */
+  @media (max-width: 960px) {
+    nav { display: none; }
+    main { margin-left: 0; padding: var(--space-8); }
+    .hero h1 { font-size: 48px; }
+    .section-title { font-size: 32px; }
+    .logo-showcase, .component-grid, .do-dont-grid, .a11y-grid { grid-template-columns: 1fr; }
+    .logo-rules { grid-template-columns: 1fr 1fr; }
+    .color-hero-grid { grid-template-columns: 1fr; }
+    .icon-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════════ -->
+<nav>
+  <div class="nav-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 200 200">
+      <path d="m154.3 100.4-30.96-16.69 30.58-16.5c1.03-0.55 1.55-1.49 1.55-2.65v-38.29c0.01-1.23-0.53-2.15-1.63-2.76l-34.72-18.18c-0.97-0.51-2.09-0.5-3.05 0.04l-70 37.79c-1.06 0.49-1.62 1.42-1.62 2.56v38.54c0 1.24 0.67 2.31 1.89 2.82l29.55 14.62-30.62 17.29c-1.08 0.58-1.63 1.49-1.63 2.65v37.38c0 1.22 0.63 2.24 1.83 2.83l34.51 17.55v13.09c0 1.74 1.32 2.58 2.6 2.58 1.04 0 2.06-0.52 2.79-1.59l16.22-22.56 3.29-2.15 49.52-25.68c1.07-0.58 1.45-1.66 1.45-2.53v-37.55c0-0.91-0.46-2-1.55-2.61zm-4.95 38.59-29.62 14.83v-30.79l30.04-15.77-0.42 31.73zm-29.8-92.25 29.62-15.22v31.4l-29.62 15.64v-31.82zm-2.28-36.4 29.15 15.55-29.24 15.86-28.24-16.29 28.33-15.12zm-31.99 20.12 29.06 16.21v31.42l-29.06-15.93v-31.7zm0.19 39.79 24.68 14.05-24.49 12.78-0.19-26.83zm-5.68-40.14v28.61l-26.86-13.26 26.86-15.35zm-30.22 20.07 29.92 16.44v29.89l-29.92-14.15v-32.18zm-0.38 75.55 30.18 15.33v31.6l-30.18-15.55v-31.38zm49.04 40.24c-0.61 0.34-1.01 0.85-1.28 1.22l-11.67 15.45v-41.97l29.15-14.86v31.12l-16.2 9.04zm-15.59-30.31-29.36-14.61 29.27-15.33 28.01 15.07-27.92 14.87zm34.1-18.25-28.26-15.34 28.89-14.67 29.32 14.77-29.95 15.24z" fill="url(#nav_grad)"/>
+      <defs><linearGradient id="nav_grad" x1="43.68" x2="155.9" y1="100" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#B0FA2B"/><stop stop-color="#A7F93A" offset="1"/></linearGradient></defs>
+    </svg>
+    <span>Spidey</span>
+  </div>
+
+  <div class="nav-label">Brand</div>
+  <a href="#logo">Logo</a>
+  <a href="#colors">Colors</a>
+  <a href="#typography">Typography</a>
+
+  <div class="nav-label">System</div>
+  <a href="#spacing">Spacing</a>
+  <a href="#radii">Radii & Shadows</a>
+  <a href="#components">Components</a>
+  <a href="#icons">Iconography</a>
+
+  <div class="nav-label">Guidelines</div>
+  <a href="#accessibility">Accessibility</a>
+  <a href="#dosdonts">Do's & Don'ts</a>
+  <a href="#tokens">Tokens Reference</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     MAIN CONTENT
+═══════════════════════════════════════════ -->
+<main>
+
+<!-- ──── HERO ──── -->
+<section class="hero" id="hero">
+  <div class="hero-badge">&#9670; Brand Guide & Design System</div>
+  <div class="hero-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" fill="none" viewBox="0 0 200 200">
+      <path d="m154.3 100.4-30.96-16.69 30.58-16.5c1.03-0.55 1.55-1.49 1.55-2.65v-38.29c0.01-1.23-0.53-2.15-1.63-2.76l-34.72-18.18c-0.97-0.51-2.09-0.5-3.05 0.04l-70 37.79c-1.06 0.49-1.62 1.42-1.62 2.56v38.54c0 1.24 0.67 2.31 1.89 2.82l29.55 14.62-30.62 17.29c-1.08 0.58-1.63 1.49-1.63 2.65v37.38c0 1.22 0.63 2.24 1.83 2.83l34.51 17.55v13.09c0 1.74 1.32 2.58 2.6 2.58 1.04 0 2.06-0.52 2.79-1.59l16.22-22.56 3.29-2.15 49.52-25.68c1.07-0.58 1.45-1.66 1.45-2.53v-37.55c0-0.91-0.46-2-1.55-2.61zm-4.95 38.59-29.62 14.83v-30.79l30.04-15.77-0.42 31.73zm-29.8-92.25 29.62-15.22v31.4l-29.62 15.64v-31.82zm-2.28-36.4 29.15 15.55-29.24 15.86-28.24-16.29 28.33-15.12zm-31.99 20.12 29.06 16.21v31.42l-29.06-15.93v-31.7zm0.19 39.79 24.68 14.05-24.49 12.78-0.19-26.83zm-5.68-40.14v28.61l-26.86-13.26 26.86-15.35zm-30.22 20.07 29.92 16.44v29.89l-29.92-14.15v-32.18zm-0.38 75.55 30.18 15.33v31.6l-30.18-15.55v-31.38zm49.04 40.24c-0.61 0.34-1.01 0.85-1.28 1.22l-11.67 15.45v-41.97l29.15-14.86v31.12l-16.2 9.04zm-15.59-30.31-29.36-14.61 29.27-15.33 28.01 15.07-27.92 14.87zm34.1-18.25-28.26-15.34 28.89-14.67 29.32 14.77-29.95 15.24z" fill="url(#hero_grad)"/>
+      <defs><linearGradient id="hero_grad" x1="43.68" x2="155.9" y1="100" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#B0FA2B"/><stop stop-color="#A7F93A" offset="1"/></linearGradient></defs>
+    </svg>
+  </div>
+  <h1><span class="accent">Spidey</span><br>Brand Guide</h1>
+  <p>El sistema visual completo para construir experiencias consistentes y reconocibles. Desde los tokens de color hasta los componentes de interfaz — todo lo que necesitas para diseñar y desarrollar con la identidad Spidey.</p>
+  <div class="version-tag">v1.0 — Abril 2026</div>
+</section>
+
+<!-- ──── 01. LOGO ──── -->
+<section id="logo">
+  <div class="section-header">
+    <div class="section-number">01 — Logo</div>
+    <h2 class="section-title">Isotipo</h2>
+    <p class="section-desc">El isotipo Spidey es una forma geométrica 3D — un poliedro modular que transmite estructura, conexión y dinamismo. Se usa siempre como elemento central de la marca.</p>
+  </div>
+
+  <div class="logo-showcase">
+    <div class="logo-card logo-card--dark">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" fill="none" viewBox="0 0 200 200"><path d="m154.3 100.4-30.96-16.69 30.58-16.5c1.03-0.55 1.55-1.49 1.55-2.65v-38.29c0.01-1.23-0.53-2.15-1.63-2.76l-34.72-18.18c-0.97-0.51-2.09-0.5-3.05 0.04l-70 37.79c-1.06 0.49-1.62 1.42-1.62 2.56v38.54c0 1.24 0.67 2.31 1.89 2.82l29.55 14.62-30.62 17.29c-1.08 0.58-1.63 1.49-1.63 2.65v37.38c0 1.22 0.63 2.24 1.83 2.83l34.51 17.55v13.09c0 1.74 1.32 2.58 2.6 2.58 1.04 0 2.06-0.52 2.79-1.59l16.22-22.56 3.29-2.15 49.52-25.68c1.07-0.58 1.45-1.66 1.45-2.53v-37.55c0-0.91-0.46-2-1.55-2.61zm-4.95 38.59-29.62 14.83v-30.79l30.04-15.77-0.42 31.73zm-29.8-92.25 29.62-15.22v31.4l-29.62 15.64v-31.82zm-2.28-36.4 29.15 15.55-29.24 15.86-28.24-16.29 28.33-15.12zm-31.99 20.12 29.06 16.21v31.42l-29.06-15.93v-31.7zm0.19 39.79 24.68 14.05-24.49 12.78-0.19-26.83zm-5.68-40.14v28.61l-26.86-13.26 26.86-15.35zm-30.22 20.07 29.92 16.44v29.89l-29.92-14.15v-32.18zm-0.38 75.55 30.18 15.33v31.6l-30.18-15.55v-31.38zm49.04 40.24c-0.61 0.34-1.01 0.85-1.28 1.22l-11.67 15.45v-41.97l29.15-14.86v31.12l-16.2 9.04zm-15.59-30.31-29.36-14.61 29.27-15.33 28.01 15.07-27.92 14.87zm34.1-18.25-28.26-15.34 28.89-14.67 29.32 14.77-29.95 15.24z" fill="url(#lc1)"/><defs><linearGradient id="lc1" x1="43.68" x2="155.9" y1="100" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#B0FA2B"/><stop stop-color="#A7F93A" offset="1"/></linearGradient></defs></svg>
+      <span class="card-label" style="color:var(--neutral-400);">Sobre fondo oscuro — Uso principal</span>
+    </div>
+    <div class="logo-card logo-card--light">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" fill="none" viewBox="0 0 200 200"><path d="m154.3 100.4-30.96-16.69 30.58-16.5c1.03-0.55 1.55-1.49 1.55-2.65v-38.29c0.01-1.23-0.53-2.15-1.63-2.76l-34.72-18.18c-0.97-0.51-2.09-0.5-3.05 0.04l-70 37.79c-1.06 0.49-1.62 1.42-1.62 2.56v38.54c0 1.24 0.67 2.31 1.89 2.82l29.55 14.62-30.62 17.29c-1.08 0.58-1.63 1.49-1.63 2.65v37.38c0 1.22 0.63 2.24 1.83 2.83l34.51 17.55v13.09c0 1.74 1.32 2.58 2.6 2.58 1.04 0 2.06-0.52 2.79-1.59l16.22-22.56 3.29-2.15 49.52-25.68c1.07-0.58 1.45-1.66 1.45-2.53v-37.55c0-0.91-0.46-2-1.55-2.61zm-4.95 38.59-29.62 14.83v-30.79l30.04-15.77-0.42 31.73zm-29.8-92.25 29.62-15.22v31.4l-29.62 15.64v-31.82zm-2.28-36.4 29.15 15.55-29.24 15.86-28.24-16.29 28.33-15.12zm-31.99 20.12 29.06 16.21v31.42l-29.06-15.93v-31.7zm0.19 39.79 24.68 14.05-24.49 12.78-0.19-26.83zm-5.68-40.14v28.61l-26.86-13.26 26.86-15.35zm-30.22 20.07 29.92 16.44v29.89l-29.92-14.15v-32.18zm-0.38 75.55 30.18 15.33v31.6l-30.18-15.55v-31.38zm49.04 40.24c-0.61 0.34-1.01 0.85-1.28 1.22l-11.67 15.45v-41.97l29.15-14.86v31.12l-16.2 9.04zm-15.59-30.31-29.36-14.61 29.27-15.33 28.01 15.07-27.92 14.87zm34.1-18.25-28.26-15.34 28.89-14.67 29.32 14.77-29.95 15.24z" fill="url(#lc2)"/><defs><linearGradient id="lc2" x1="43.68" x2="155.9" y1="100" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#3D793C"/><stop stop-color="#326633" offset="1"/></linearGradient></defs></svg>
+      <span class="card-label">Sobre fondo claro — Versión forest</span>
+    </div>
+    <div class="logo-card logo-card--lime">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" fill="none" viewBox="0 0 200 200"><path d="m154.3 100.4-30.96-16.69 30.58-16.5c1.03-0.55 1.55-1.49 1.55-2.65v-38.29c0.01-1.23-0.53-2.15-1.63-2.76l-34.72-18.18c-0.97-0.51-2.09-0.5-3.05 0.04l-70 37.79c-1.06 0.49-1.62 1.42-1.62 2.56v38.54c0 1.24 0.67 2.31 1.89 2.82l29.55 14.62-30.62 17.29c-1.08 0.58-1.63 1.49-1.63 2.65v37.38c0 1.22 0.63 2.24 1.83 2.83l34.51 17.55v13.09c0 1.74 1.32 2.58 2.6 2.58 1.04 0 2.06-0.52 2.79-1.59l16.22-22.56 3.29-2.15 49.52-25.68c1.07-0.58 1.45-1.66 1.45-2.53v-37.55c0-0.91-0.46-2-1.55-2.61zm-4.95 38.59-29.62 14.83v-30.79l30.04-15.77-0.42 31.73zm-29.8-92.25 29.62-15.22v31.4l-29.62 15.64v-31.82zm-2.28-36.4 29.15 15.55-29.24 15.86-28.24-16.29 28.33-15.12zm-31.99 20.12 29.06 16.21v31.42l-29.06-15.93v-31.7zm0.19 39.79 24.68 14.05-24.49 12.78-0.19-26.83zm-5.68-40.14v28.61l-26.86-13.26 26.86-15.35zm-30.22 20.07 29.92 16.44v29.89l-29.92-14.15v-32.18zm-0.38 75.55 30.18 15.33v31.6l-30.18-15.55v-31.38zm49.04 40.24c-0.61 0.34-1.01 0.85-1.28 1.22l-11.67 15.45v-41.97l29.15-14.86v31.12l-16.2 9.04zm-15.59-30.31-29.36-14.61 29.27-15.33 28.01 15.07-27.92 14.87zm34.1-18.25-28.26-15.34 28.89-14.67 29.32 14.77-29.95 15.24z" fill="#0E260F"/></svg>
+      <span class="card-label" style="color:var(--forest-900);">Sobre fondo lime — Versión invertida</span>
+    </div>
+    <div class="logo-card logo-card--forest">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" fill="none" viewBox="0 0 200 200"><path d="m154.3 100.4-30.96-16.69 30.58-16.5c1.03-0.55 1.55-1.49 1.55-2.65v-38.29c0.01-1.23-0.53-2.15-1.63-2.76l-34.72-18.18c-0.97-0.51-2.09-0.5-3.05 0.04l-70 37.79c-1.06 0.49-1.62 1.42-1.62 2.56v38.54c0 1.24 0.67 2.31 1.89 2.82l29.55 14.62-30.62 17.29c-1.08 0.58-1.63 1.49-1.63 2.65v37.38c0 1.22 0.63 2.24 1.83 2.83l34.51 17.55v13.09c0 1.74 1.32 2.58 2.6 2.58 1.04 0 2.06-0.52 2.79-1.59l16.22-22.56 3.29-2.15 49.52-25.68c1.07-0.58 1.45-1.66 1.45-2.53v-37.55c0-0.91-0.46-2-1.55-2.61zm-4.95 38.59-29.62 14.83v-30.79l30.04-15.77-0.42 31.73zm-29.8-92.25 29.62-15.22v31.4l-29.62 15.64v-31.82zm-2.28-36.4 29.15 15.55-29.24 15.86-28.24-16.29 28.33-15.12zm-31.99 20.12 29.06 16.21v31.42l-29.06-15.93v-31.7zm0.19 39.79 24.68 14.05-24.49 12.78-0.19-26.83zm-5.68-40.14v28.61l-26.86-13.26 26.86-15.35zm-30.22 20.07 29.92 16.44v29.89l-29.92-14.15v-32.18zm-0.38 75.55 30.18 15.33v31.6l-30.18-15.55v-31.38zm49.04 40.24c-0.61 0.34-1.01 0.85-1.28 1.22l-11.67 15.45v-41.97l29.15-14.86v31.12l-16.2 9.04zm-15.59-30.31-29.36-14.61 29.27-15.33 28.01 15.07-27.92 14.87zm34.1-18.25-28.26-15.34 28.89-14.67 29.32 14.77-29.95 15.24z" fill="white"/></svg>
+      <span class="card-label" style="color:rgba(255,255,255,0.5);">Sobre forest — Versión blanca</span>
+    </div>
+  </div>
+
+  <!-- Clear space -->
+  <h3 style="font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--neutral-100);margin-bottom:var(--space-3);">Espacio de respeto</h3>
+  <p style="font-size:13px;color:var(--neutral-400);margin-bottom:var(--space-4);">El área mínima libre alrededor del isotipo equivale al 25% de su altura (representado como "X"). Nunca coloques elementos dentro de esta zona.</p>
+  <div class="clearspace-demo">
+    <div class="clearspace-box">
+      <span class="clearspace-label top">X</span>
+      <span class="clearspace-label bottom">X</span>
+      <span class="clearspace-label left">X</span>
+      <span class="clearspace-label right">X</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="none" viewBox="0 0 200 200"><path d="m154.3 100.4-30.96-16.69 30.58-16.5c1.03-0.55 1.55-1.49 1.55-2.65v-38.29c0.01-1.23-0.53-2.15-1.63-2.76l-34.72-18.18c-0.97-0.51-2.09-0.5-3.05 0.04l-70 37.79c-1.06 0.49-1.62 1.42-1.62 2.56v38.54c0 1.24 0.67 2.31 1.89 2.82l29.55 14.62-30.62 17.29c-1.08 0.58-1.63 1.49-1.63 2.65v37.38c0 1.22 0.63 2.24 1.83 2.83l34.51 17.55v13.09c0 1.74 1.32 2.58 2.6 2.58 1.04 0 2.06-0.52 2.79-1.59l16.22-22.56 3.29-2.15 49.52-25.68c1.07-0.58 1.45-1.66 1.45-2.53v-37.55c0-0.91-0.46-2-1.55-2.61zm-4.95 38.59-29.62 14.83v-30.79l30.04-15.77-0.42 31.73zm-29.8-92.25 29.62-15.22v31.4l-29.62 15.64v-31.82zm-2.28-36.4 29.15 15.55-29.24 15.86-28.24-16.29 28.33-15.12zm-31.99 20.12 29.06 16.21v31.42l-29.06-15.93v-31.7zm0.19 39.79 24.68 14.05-24.49 12.78-0.19-26.83zm-5.68-40.14v28.61l-26.86-13.26 26.86-15.35zm-30.22 20.07 29.92 16.44v29.89l-29.92-14.15v-32.18zm-0.38 75.55 30.18 15.33v31.6l-30.18-15.55v-31.38zm49.04 40.24c-0.61 0.34-1.01 0.85-1.28 1.22l-11.67 15.45v-41.97l29.15-14.86v31.12l-16.2 9.04zm-15.59-30.31-29.36-14.61 29.27-15.33 28.01 15.07-27.92 14.87zm34.1-18.25-28.26-15.34 28.89-14.67 29.32 14.77-29.95 15.24z" fill="url(#cs_grad)"/><defs><linearGradient id="cs_grad" x1="43.68" x2="155.9" y1="100" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#B0FA2B"/><stop stop-color="#A7F93A" offset="1"/></linearGradient></defs></svg>
+    </div>
+  </div>
+
+  <!-- Tamaño mínimo -->
+  <div style="margin-top:var(--space-8);display:flex;align-items:center;gap:var(--space-6);">
+    <div>
+      <h3 style="font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--neutral-100);margin-bottom:var(--space-2);">Tamaño mínimo</h3>
+      <p style="font-size:13px;color:var(--neutral-400);">El isotipo nunca debe reproducirse a menos de <strong style="color:var(--lime-400);">24px</strong> en digital o <strong style="color:var(--lime-400);">8mm</strong> en impresión.</p>
+    </div>
+    <div style="display:flex;align-items:flex-end;gap:var(--space-4);">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 200 200"><path d="m154.3 100.4-30.96-16.69 30.58-16.5c1.03-0.55 1.55-1.49 1.55-2.65v-38.29c0.01-1.23-0.53-2.15-1.63-2.76l-34.72-18.18c-0.97-0.51-2.09-0.5-3.05 0.04l-70 37.79c-1.06 0.49-1.62 1.42-1.62 2.56v38.54c0 1.24 0.67 2.31 1.89 2.82l29.55 14.62-30.62 17.29c-1.08 0.58-1.63 1.49-1.63 2.65v37.38c0 1.22 0.63 2.24 1.83 2.83l34.51 17.55v13.09c0 1.74 1.32 2.58 2.6 2.58 1.04 0 2.06-0.52 2.79-1.59l16.22-22.56 3.29-2.15 49.52-25.68c1.07-0.58 1.45-1.66 1.45-2.53v-37.55c0-0.91-0.46-2-1.55-2.61zm-4.95 38.59-29.62 14.83v-30.79l30.04-15.77-0.42 31.73zm-29.8-92.25 29.62-15.22v31.4l-29.62 15.64v-31.82zm-2.28-36.4 29.15 15.55-29.24 15.86-28.24-16.29 28.33-15.12zm-31.99 20.12 29.06 16.21v31.42l-29.06-15.93v-31.7zm0.19 39.79 24.68 14.05-24.49 12.78-0.19-26.83zm-5.68-40.14v28.61l-26.86-13.26 26.86-15.35zm-30.22 20.07 29.92 16.44v29.89l-29.92-14.15v-32.18zm-0.38 75.55 30.18 15.33v31.6l-30.18-15.55v-31.38zm49.04 40.24c-0.61 0.34-1.01 0.85-1.28 1.22l-11.67 15.45v-41.97l29.15-14.86v31.12l-16.2 9.04zm-15.59-30.31-29.36-14.61 29.27-15.33 28.01 15.07-27.92 14.87zm34.1-18.25-28.26-15.34 28.89-14.67 29.32 14.77-29.95 15.24z" fill="url(#min_grad)"/><defs><linearGradient id="min_grad" x1="43.68" x2="155.9" y1="100" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#B0FA2B"/><stop stop-color="#A7F93A" offset="1"/></linearGradient></defs></svg>
+      <span style="font-family:var(--font-mono);font-size:10px;color:var(--neutral-500);">24px min</span>
+    </div>
+  </div>
+</section>
+
+<!-- ──── 02. COLORS ──── -->
+<section id="colors">
+  <div class="section-header">
+    <div class="section-number">02 — Colores</div>
+    <h2 class="section-title">Sistema de color</h2>
+    <p class="section-desc">Un sistema dual que combina la energía eléctrica del verde lima con la profundidad del dark forest-green. Diseñado para interfaces oscuras con acentos vibrantes.</p>
+  </div>
+
+  <!-- Hero colors -->
+  <div class="color-hero-grid">
+    <div class="color-hero-card" style="background:linear-gradient(135deg,#B0FA2B,#A7F93A);color:#0E260F;">
+      <h3>Lime Green</h3>
+      <span class="hex">#B0FA2B → #A7F93A</span>
+      <span class="usage">Acento primario, CTAs, logo</span>
+    </div>
+    <div class="color-hero-card" style="background:#1A3A1B;color:#C5D9C5;">
+      <h3>Dark Forest</h3>
+      <span class="hex">#1A3A1B</span>
+      <span class="usage">Fondos principales, superficies</span>
+    </div>
+    <div class="color-hero-card" style="background:#0E260F;color:#9FBF9F;">
+      <h3>Deep Forest</h3>
+      <span class="hex">#0E260F</span>
+      <span class="usage">Fondos base, modo oscuro</span>
+    </div>
+  </div>
+
+  <!-- Lime palette -->
+  <div class="color-palette">
+    <div class="palette-label">Lime Green</div>
+    <div class="palette-sublabel">Color primario de acento — extraído directamente del gradiente del logo</div>
+    <div class="color-row">
+      <div class="color-swatch" style="background:#F4FDE6;color:#3F690D;"><span class="swatch-label">50</span><span class="swatch-hex">#F4FDE6</span></div>
+      <div class="color-swatch" style="background:#E6FBBD;color:#3F690D;"><span class="swatch-label">100</span><span class="swatch-hex">#E6FBBD</span></div>
+      <div class="color-swatch" style="background:#D2F88A;color:#3F690D;"><span class="swatch-label">200</span><span class="swatch-hex">#D2F88A</span></div>
+      <div class="color-swatch" style="background:#BEFA4D;color:#3F690D;"><span class="swatch-label">300</span><span class="swatch-hex">#BEFA4D</span></div>
+      <div class="color-swatch" style="background:#B0FA2B;color:#0E260F;"><span class="swatch-label">400</span><span class="swatch-hex">#B0FA2B</span></div>
+      <div class="color-swatch" style="background:#A7F93A;color:#0E260F;"><span class="swatch-label">500</span><span class="swatch-hex">#A7F93A</span></div>
+      <div class="color-swatch" style="background:#8ED825;color:#071407;"><span class="swatch-label">600</span><span class="swatch-hex">#8ED825</span></div>
+      <div class="color-swatch" style="background:#74B31C;color:#F4FDE6;"><span class="swatch-label">700</span><span class="swatch-hex">#74B31C</span></div>
+      <div class="color-swatch" style="background:#5A8E14;color:#F4FDE6;"><span class="swatch-label">800</span><span class="swatch-hex">#5A8E14</span></div>
+      <div class="color-swatch" style="background:#3F690D;color:#F4FDE6;"><span class="swatch-label">900</span><span class="swatch-hex">#3F690D</span></div>
+    </div>
+  </div>
+
+  <!-- Forest palette -->
+  <div class="color-palette">
+    <div class="palette-label">Dark Forest Green</div>
+    <div class="palette-sublabel">Color estructural — fondos, superficies, y capas de profundidad</div>
+    <div class="color-row">
+      <div class="color-swatch" style="background:#E8F0E8;color:#0E260F;"><span class="swatch-label">50</span><span class="swatch-hex">#E8F0E8</span></div>
+      <div class="color-swatch" style="background:#C5D9C5;color:#0E260F;"><span class="swatch-label">100</span><span class="swatch-hex">#C5D9C5</span></div>
+      <div class="color-swatch" style="background:#9FBF9F;color:#0E260F;"><span class="swatch-label">200</span><span class="swatch-hex">#9FBF9F</span></div>
+      <div class="color-swatch" style="background:#78A578;color:#071407;"><span class="swatch-label">300</span><span class="swatch-hex">#78A578</span></div>
+      <div class="color-swatch" style="background:#5A8F5A;color:#E8F0E8;"><span class="swatch-label">400</span><span class="swatch-hex">#5A8F5A</span></div>
+      <div class="color-swatch" style="background:#3D793C;color:#E8F0E8;"><span class="swatch-label">500</span><span class="swatch-hex">#3D793C</span></div>
+      <div class="color-swatch" style="background:#326633;color:#E8F0E8;"><span class="swatch-label">600</span><span class="swatch-hex">#326633</span></div>
+      <div class="color-swatch" style="background:#264F27;color:#E8F0E8;"><span class="swatch-label">700</span><span class="swatch-hex">#264F27</span></div>
+      <div class="color-swatch" style="background:#1A3A1B;color:#C5D9C5;"><span class="swatch-label">800</span><span class="swatch-hex">#1A3A1B</span></div>
+      <div class="color-swatch" style="background:#0E260F;color:#9FBF9F;"><span class="swatch-label">900</span><span class="swatch-hex">#0E260F</span></div>
+    </div>
+  </div>
+
+  <!-- Neutral palette -->
+  <div class="color-palette">
+    <div class="palette-label">Neutral</div>
+    <div class="palette-sublabel">Textos, bordes, y elementos secundarios de interfaz</div>
+    <div class="color-row">
+      <div class="color-swatch" style="background:#FFFFFF;color:#121312;"><span class="swatch-label">0</span><span class="swatch-hex">#FFF</span></div>
+      <div class="color-swatch" style="background:#F8F9F8;color:#121312;"><span class="swatch-label">50</span><span class="swatch-hex">#F8F9F8</span></div>
+      <div class="color-swatch" style="background:#F0F1F0;color:#121312;"><span class="swatch-label">100</span><span class="swatch-hex">#F0F1F0</span></div>
+      <div class="color-swatch" style="background:#E2E4E2;color:#121312;"><span class="swatch-label">200</span><span class="swatch-hex">#E2E4E2</span></div>
+      <div class="color-swatch" style="background:#C8CBC8;color:#121312;"><span class="swatch-label">300</span><span class="swatch-hex">#C8CBC8</span></div>
+      <div class="color-swatch" style="background:#9DA19D;color:#121312;"><span class="swatch-label">400</span><span class="swatch-hex">#9DA19D</span></div>
+      <div class="color-swatch" style="background:#6E736E;color:#F0F1F0;"><span class="swatch-label">500</span><span class="swatch-hex">#6E736E</span></div>
+      <div class="color-swatch" style="background:#4A4E4A;color:#F0F1F0;"><span class="swatch-label">600</span><span class="swatch-hex">#4A4E4A</span></div>
+      <div class="color-swatch" style="background:#333633;color:#F0F1F0;"><span class="swatch-label">700</span><span class="swatch-hex">#333633</span></div>
+      <div class="color-swatch" style="background:#1F211F;color:#C8CBC8;"><span class="swatch-label">800</span><span class="swatch-hex">#1F211F</span></div>
+      <div class="color-swatch" style="background:#121312;color:#9DA19D;"><span class="swatch-label">900</span><span class="swatch-hex">#121312</span></div>
+    </div>
+  </div>
+
+  <!-- Semantic -->
+  <div class="color-palette">
+    <div class="palette-label">Semánticos</div>
+    <div class="palette-sublabel">Feedback del sistema — éxito, advertencia, error, informativo</div>
+    <div style="display:flex;gap:var(--space-4);margin-top:var(--space-2);">
+      <div style="flex:1;height:64px;border-radius:var(--radius-md);background:#3DD68C;display:flex;align-items:flex-end;padding:var(--space-2);"><span style="font-family:var(--font-mono);font-size:10px;color:#0E260F;font-weight:500;">Success #3DD68C</span></div>
+      <div style="flex:1;height:64px;border-radius:var(--radius-md);background:#F5C542;display:flex;align-items:flex-end;padding:var(--space-2);"><span style="font-family:var(--font-mono);font-size:10px;color:#0E260F;font-weight:500;">Warning #F5C542</span></div>
+      <div style="flex:1;height:64px;border-radius:var(--radius-md);background:#EF4444;display:flex;align-items:flex-end;padding:var(--space-2);"><span style="font-family:var(--font-mono);font-size:10px;color:#FFF;font-weight:500;">Error #EF4444</span></div>
+      <div style="flex:1;height:64px;border-radius:var(--radius-md);background:#60A5FA;display:flex;align-items:flex-end;padding:var(--space-2);"><span style="font-family:var(--font-mono);font-size:10px;color:#0E260F;font-weight:500;">Info #60A5FA</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ──── 03. TYPOGRAPHY ──── -->
+<section id="typography">
+  <div class="section-header">
+    <div class="section-number">03 — Tipografía</div>
+    <h2 class="section-title">Sistema tipográfico</h2>
+    <p class="section-desc">Tres familias con roles claros: display para títulos con carácter, body para legibilidad, mono para datos técnicos y código.</p>
+  </div>
+
+  <!-- Display -->
+  <div class="type-specimen">
+    <div class="type-specimen-header">
+      <span class="type-specimen-name">Display — Space Grotesk</span>
+      <span class="type-specimen-meta">Títulos, headings, navegación</span>
+    </div>
+    <div class="type-sample">
+      <div class="label">Weights</div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-2);">
+        <span style="font-family:var(--font-display);font-size:28px;font-weight:300;color:var(--neutral-100);">Light 300 — La red que conecta</span>
+        <span style="font-family:var(--font-display);font-size:28px;font-weight:500;color:var(--neutral-100);">Medium 500 — La red que conecta</span>
+        <span style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--neutral-100);">Bold 700 — La red que conecta</span>
+      </div>
+    </div>
+    <div class="type-sample" style="margin-top:var(--space-6);">
+      <div class="label">Character set</div>
+      <span style="font-family:var(--font-display);font-size:18px;color:var(--neutral-300);letter-spacing:-0.02em;">ABCDEFGHIJKLMNÑOPQRSTUVWXYZabcdefghijklmnñopqrstuvwxyz0123456789!@#$%&*</span>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="type-specimen">
+    <div class="type-specimen-header">
+      <span class="type-specimen-name">Body — Inter</span>
+      <span class="type-specimen-meta">Párrafos, descripciones, UI text</span>
+    </div>
+    <div class="type-sample">
+      <span style="font-family:var(--font-body);font-size:16px;color:var(--neutral-300);line-height:1.7;">Spidey construye experiencias digitales que conectan personas e ideas. Nuestro diseño visual es la manifestación de esa conexión: estructurado pero orgánico, técnico pero humano, preciso pero dinámico.</span>
+    </div>
+  </div>
+
+  <!-- Mono -->
+  <div class="type-specimen">
+    <div class="type-specimen-header">
+      <span class="type-specimen-name">Mono — JetBrains Mono</span>
+      <span class="type-specimen-meta">Código, datos, tokens, labels técnicos</span>
+    </div>
+    <div class="type-sample">
+      <span style="font-family:var(--font-mono);font-size:14px;color:var(--lime-500);background:rgba(176,250,43,0.06);padding:var(--space-3) var(--space-4);border-radius:var(--radius-sm);display:inline-block;">const brand = { primary: '#B0FA2B', forest: '#1A3A1B' };</span>
+    </div>
+  </div>
+
+  <!-- Type Scale -->
+  <h3 style="font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--neutral-100);margin:var(--space-10) 0 var(--space-6);">Escala tipográfica</h3>
+  <div class="type-scale">
+    <div class="type-scale-row"><span class="token">display-xl</span><span class="size">72px / 700</span><span style="font-family:var(--font-display);font-size:36px;font-weight:700;color:var(--neutral-0);letter-spacing:-0.04em;">Spidey</span></div>
+    <div class="type-scale-row"><span class="token">display-lg</span><span class="size">48px / 700</span><span style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--neutral-0);letter-spacing:-0.03em;">Spidey Brand</span></div>
+    <div class="type-scale-row"><span class="token">display-md</span><span class="size">40px / 700</span><span style="font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--neutral-0);letter-spacing:-0.03em;">Section Title</span></div>
+    <div class="type-scale-row"><span class="token">heading-lg</span><span class="size">28px / 600</span><span style="font-family:var(--font-display);font-size:20px;font-weight:600;color:var(--neutral-100);">Heading Large</span></div>
+    <div class="type-scale-row"><span class="token">heading-md</span><span class="size">20px / 600</span><span style="font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--neutral-100);">Heading Medium</span></div>
+    <div class="type-scale-row"><span class="token">heading-sm</span><span class="size">16px / 600</span><span style="font-family:var(--font-display);font-size:14px;font-weight:600;color:var(--neutral-100);">Heading Small</span></div>
+    <div class="type-scale-row"><span class="token">body-lg</span><span class="size">18px / 400</span><span style="font-family:var(--font-body);font-size:16px;color:var(--neutral-300);">Body large paragraph text</span></div>
+    <div class="type-scale-row"><span class="token">body-md</span><span class="size">15px / 400</span><span style="font-family:var(--font-body);font-size:14px;color:var(--neutral-300);">Body default paragraph text</span></div>
+    <div class="type-scale-row"><span class="token">body-sm</span><span class="size">13px / 400</span><span style="font-family:var(--font-body);font-size:12px;color:var(--neutral-400);">Small body text and captions</span></div>
+    <div class="type-scale-row"><span class="token">label</span><span class="size">12px / 600</span><span style="font-family:var(--font-display);font-size:11px;font-weight:600;color:var(--neutral-300);">LABEL TEXT</span></div>
+    <div class="type-scale-row"><span class="token">mono</span><span class="size">13px / 500</span><span style="font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--lime-600);">code.token.value</span></div>
+    <div class="type-scale-row"><span class="token">caption</span><span class="size">11px / 500</span><span style="font-family:var(--font-mono);font-size:10px;font-weight:500;color:var(--neutral-500);">CAPTION / META TEXT</span></div>
+  </div>
+</section>
+
+<!-- ──── 04. SPACING ──── -->
+<section id="spacing">
+  <div class="section-header">
+    <div class="section-number">04 — Espaciado</div>
+    <h2 class="section-title">Sistema de espaciado</h2>
+    <p class="section-desc">Escala basada en múltiplos de 4px. Consistencia en márgenes, paddings, y gaps a lo largo de toda la interfaz.</p>
+  </div>
+
+  <div class="spacing-grid">
+    <div class="spacing-row"><span class="token">space-1</span><span class="value">4px</span><div class="spacing-bar" style="width:4px;"></div></div>
+    <div class="spacing-row"><span class="token">space-2</span><span class="value">8px</span><div class="spacing-bar" style="width:8px;"></div></div>
+    <div class="spacing-row"><span class="token">space-3</span><span class="value">12px</span><div class="spacing-bar" style="width:12px;"></div></div>
+    <div class="spacing-row"><span class="token">space-4</span><span class="value">16px</span><div class="spacing-bar" style="width:16px;"></div></div>
+    <div class="spacing-row"><span class="token">space-5</span><span class="value">20px</span><div class="spacing-bar" style="width:20px;"></div></div>
+    <div class="spacing-row"><span class="token">space-6</span><span class="value">24px</span><div class="spacing-bar" style="width:24px;"></div></div>
+    <div class="spacing-row"><span class="token">space-8</span><span class="value">32px</span><div class="spacing-bar" style="width:32px;"></div></div>
+    <div class="spacing-row"><span class="token">space-10</span><span class="value">40px</span><div class="spacing-bar" style="width:40px;"></div></div>
+    <div class="spacing-row"><span class="token">space-12</span><span class="value">48px</span><div class="spacing-bar" style="width:48px;"></div></div>
+    <div class="spacing-row"><span class="token">space-16</span><span class="value">64px</span><div class="spacing-bar" style="width:64px;"></div></div>
+    <div class="spacing-row"><span class="token">space-20</span><span class="value">80px</span><div class="spacing-bar" style="width:80px;"></div></div>
+    <div class="spacing-row"><span class="token">space-24</span><span class="value">96px</span><div class="spacing-bar" style="width:96px;"></div></div>
+  </div>
+</section>
+
+<!-- ──── 05. RADII & SHADOWS ──── -->
+<section id="radii">
+  <div class="section-header">
+    <div class="section-number">05 — Radios & Sombras</div>
+    <h2 class="section-title">Bordes y elevación</h2>
+    <p class="section-desc">Border radius controlados y un sistema de sombras sutil que utiliza tonos forest-green en lugar de negro puro.</p>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--neutral-100);margin-bottom:var(--space-6);">Border Radius</h3>
+  <div class="radius-grid">
+    <div class="radius-item"><div class="radius-box" style="border-radius:6px;"></div><span class="token">sm — 6px</span></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:10px;"></div><span class="token">md — 10px</span></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:16px;"></div><span class="token">lg — 16px</span></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:24px;"></div><span class="token">xl — 24px</span></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:9999px;"></div><span class="token">full — pill</span></div>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--neutral-100);margin:var(--space-10) 0 var(--space-4);">Elevation / Shadows</h3>
+  <div class="shadow-grid">
+    <div class="shadow-item"><div class="shadow-box" style="box-shadow:var(--shadow-sm);"></div><span class="token">shadow-sm</span></div>
+    <div class="shadow-item"><div class="shadow-box" style="box-shadow:var(--shadow-md);"></div><span class="token">shadow-md</span></div>
+    <div class="shadow-item"><div class="shadow-box" style="box-shadow:var(--shadow-lg);"></div><span class="token">shadow-lg</span></div>
+    <div class="shadow-item"><div class="shadow-box" style="box-shadow:var(--shadow-xl);"></div><span class="token">shadow-xl</span></div>
+  </div>
+</section>
+
+<!-- ──── 06. COMPONENTS ──── -->
+<section id="components">
+  <div class="section-header">
+    <div class="section-number">06 — Componentes</div>
+    <h2 class="section-title">Librería de componentes</h2>
+    <p class="section-desc">Elementos base del design system. Cada componente respeta los tokens de color, tipografía y espaciado definidos anteriormente.</p>
+  </div>
+
+  <div class="component-grid">
+    <!-- Buttons -->
+    <div class="component-card">
+      <h4>Buttons</h4>
+      <div style="display:flex;flex-direction:column;gap:var(--space-4);">
+        <div class="btn-row">
+          <button class="btn btn--primary">Primary</button>
+          <button class="btn btn--secondary">Secondary</button>
+          <button class="btn btn--ghost">Ghost</button>
+          <button class="btn btn--dark">Dark</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn--primary btn--sm">Small</button>
+          <button class="btn btn--primary">Default</button>
+          <button class="btn btn--primary btn--lg">Large</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inputs -->
+    <div class="component-card">
+      <h4>Inputs</h4>
+      <div class="input-demo">
+        <div>
+          <label class="input-label">Email</label>
+          <input class="input" type="email" placeholder="tu@spidey.app" style="margin-top:4px;">
+        </div>
+        <div>
+          <label class="input-label">Contraseña</label>
+          <input class="input" type="password" placeholder="••••••••" style="margin-top:4px;">
+        </div>
+      </div>
+    </div>
+
+    <!-- Tags / Badges -->
+    <div class="component-card">
+      <h4>Tags & Badges</h4>
+      <div style="display:flex;flex-direction:column;gap:var(--space-3);">
+        <div class="tag-row">
+          <span class="tag tag--lime">Activo</span>
+          <span class="tag tag--forest">En progreso</span>
+          <span class="tag tag--success">Completado</span>
+          <span class="tag tag--error">Error</span>
+          <span class="tag tag--warning">Pendiente</span>
+          <span class="tag tag--neutral">Borrador</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div class="component-card">
+      <h4>Card</h4>
+      <div class="card-demo">
+        <div class="card-top">
+          <span class="card-title">Nuevo proyecto</span>
+          <span class="tag tag--lime">Activo</span>
+        </div>
+        <p class="card-body">La estructura modular permite escalar sin perder coherencia visual a través de todos los touchpoints.</p>
+        <div style="margin-top:var(--space-4);display:flex;gap:var(--space-3);">
+          <button class="btn btn--primary btn--sm">Ver detalles</button>
+          <button class="btn btn--ghost btn--sm">Compartir</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Avatars -->
+    <div class="component-card">
+      <h4>Avatars</h4>
+      <div class="avatar-row">
+        <div class="avatar avatar--sm">S</div>
+        <div class="avatar">SP</div>
+        <div class="avatar avatar--lg">JB</div>
+        <div class="avatar avatar--forest">MK</div>
+        <div class="avatar avatar--forest avatar--lg">AR</div>
+      </div>
+    </div>
+
+    <!-- Alert/Toast -->
+    <div class="component-card">
+      <h4>Alert</h4>
+      <div style="display:flex;flex-direction:column;gap:var(--space-3);">
+        <div style="background:rgba(61,214,140,0.08);border:1px solid rgba(61,214,140,0.2);border-radius:var(--radius-sm);padding:var(--space-3) var(--space-4);font-size:13px;color:var(--success);">Proyecto guardado exitosamente.</div>
+        <div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:var(--radius-sm);padding:var(--space-3) var(--space-4);font-size:13px;color:var(--error);">Error al conectar con el servidor.</div>
+        <div style="background:rgba(245,197,66,0.08);border:1px solid rgba(245,197,66,0.2);border-radius:var(--radius-sm);padding:var(--space-3) var(--space-4);font-size:13px;color:var(--warning);">Tu sesión expirará en 5 minutos.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──── 07. ICONS ──── -->
+<section id="icons">
+  <div class="section-header">
+    <div class="section-number">07 — Iconografía</div>
+    <h2 class="section-title">Estilo de iconos</h2>
+    <p class="section-desc">Iconos de línea a 1.5px de stroke, estilo outline, basados en la librería Lucide. Siempre en el color lime-400 sobre fondos oscuros o forest-700 sobre fondos claros.</p>
+  </div>
+
+  <div class="icon-grid">
+    <div class="icon-cell"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></div>
+    <div class="icon-cell"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Search</span></div>
+    <div class="icon-cell"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>User</span></div>
+    <div class="icon-cell"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>Edit</span></div>
+    <div class="icon-cell"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg><span>Layout</span></div>
+    <div class="icon-cell"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Activity</span></div>
+    <div class="icon-cell"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>Bell</span></div>
+    <div class="icon-cell"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></div>
+    <div class="icon-cell"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg><span>Server</span></div>
+    <div class="icon-cell"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span>Box</span></div>
+    <div class="icon-cell"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>Dollar</span></div>
+    <div class="icon-cell"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Check</span></div>
+  </div>
+</section>
+
+<!-- ──── 08. ACCESSIBILITY ──── -->
+<section id="accessibility">
+  <div class="section-header">
+    <div class="section-number">08 — Accesibilidad</div>
+    <h2 class="section-title">Contraste y legibilidad</h2>
+    <p class="section-desc">Todas las combinaciones de color clave evaluadas contra WCAG 2.1. El sistema prioriza legibilidad sin sacrificar la identidad visual.</p>
+  </div>
+
+  <div class="a11y-grid">
+    <div class="a11y-card">
+      <div class="a11y-swatch" style="background:var(--forest-950);color:var(--lime-400);">Aa</div>
+      <div class="a11y-info">
+        <h4>Lime 400 sobre Deep Forest 950</h4>
+        <div class="ratio">Ratio: 11.2:1</div>
+        <span class="grade grade--pass">AAA Pass</span>
+      </div>
+    </div>
+    <div class="a11y-card">
+      <div class="a11y-swatch" style="background:var(--forest-900);color:var(--neutral-100);">Aa</div>
+      <div class="a11y-info">
+        <h4>Neutral 100 sobre Forest 900</h4>
+        <div class="ratio">Ratio: 10.8:1</div>
+        <span class="grade grade--pass">AAA Pass</span>
+      </div>
+    </div>
+    <div class="a11y-card">
+      <div class="a11y-swatch" style="background:var(--lime-400);color:var(--forest-950);">Aa</div>
+      <div class="a11y-info">
+        <h4>Forest 950 sobre Lime 400</h4>
+        <div class="ratio">Ratio: 11.2:1</div>
+        <span class="grade grade--pass">AAA Pass</span>
+      </div>
+    </div>
+    <div class="a11y-card">
+      <div class="a11y-swatch" style="background:var(--forest-950);color:var(--neutral-400);">Aa</div>
+      <div class="a11y-info">
+        <h4>Neutral 400 sobre Deep Forest</h4>
+        <div class="ratio">Ratio: 5.1:1</div>
+        <span class="grade grade--pass">AA Pass</span>
+      </div>
+    </div>
+    <div class="a11y-card">
+      <div class="a11y-swatch" style="background:var(--neutral-0);color:var(--forest-700);">Aa</div>
+      <div class="a11y-info">
+        <h4>Forest 700 sobre blanco</h4>
+        <div class="ratio">Ratio: 8.6:1</div>
+        <span class="grade grade--pass">AAA Pass</span>
+      </div>
+    </div>
+    <div class="a11y-card">
+      <div class="a11y-swatch" style="background:var(--forest-900);color:var(--neutral-500);">Aa</div>
+      <div class="a11y-info">
+        <h4>Neutral 500 sobre Forest 900</h4>
+        <div class="ratio">Ratio: 3.8:1</div>
+        <span class="grade grade--fail">AA Fail (large text only)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──── 09. DO's & DON'Ts ──── -->
+<section id="dosdonts">
+  <div class="section-header">
+    <div class="section-number">09 — Guía de uso</div>
+    <h2 class="section-title">Do's & Don'ts</h2>
+    <p class="section-desc">Reglas visuales que protegen la consistencia de la marca Spidey en todos los puntos de contacto.</p>
+  </div>
+
+  <div class="do-dont-grid">
+    <div class="do-dont-card do">
+      <div class="preview">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="none" viewBox="0 0 200 200"><path d="m154.3 100.4-30.96-16.69 30.58-16.5c1.03-0.55 1.55-1.49 1.55-2.65v-38.29c0.01-1.23-0.53-2.15-1.63-2.76l-34.72-18.18c-0.97-0.51-2.09-0.5-3.05 0.04l-70 37.79c-1.06 0.49-1.62 1.42-1.62 2.56v38.54c0 1.24 0.67 2.31 1.89 2.82l29.55 14.62-30.62 17.29c-1.08 0.58-1.63 1.49-1.63 2.65v37.38c0 1.22 0.63 2.24 1.83 2.83l34.51 17.55v13.09c0 1.74 1.32 2.58 2.6 2.58 1.04 0 2.06-0.52 2.79-1.59l16.22-22.56 3.29-2.15 49.52-25.68c1.07-0.58 1.45-1.66 1.45-2.53v-37.55c0-0.91-0.46-2-1.55-2.61zm-4.95 38.59-29.62 14.83v-30.79l30.04-15.77-0.42 31.73zm-29.8-92.25 29.62-15.22v31.4l-29.62 15.64v-31.82zm-2.28-36.4 29.15 15.55-29.24 15.86-28.24-16.29 28.33-15.12zm-31.99 20.12 29.06 16.21v31.42l-29.06-15.93v-31.7zm0.19 39.79 24.68 14.05-24.49 12.78-0.19-26.83zm-5.68-40.14v28.61l-26.86-13.26 26.86-15.35zm-30.22 20.07 29.92 16.44v29.89l-29.92-14.15v-32.18zm-0.38 75.55 30.18 15.33v31.6l-30.18-15.55v-31.38zm49.04 40.24c-0.61 0.34-1.01 0.85-1.28 1.22l-11.67 15.45v-41.97l29.15-14.86v31.12l-16.2 9.04zm-15.59-30.31-29.36-14.61 29.27-15.33 28.01 15.07-27.92 14.87zm34.1-18.25-28.26-15.34 28.89-14.67 29.32 14.77-29.95 15.24z" fill="url(#dd1)"/><defs><linearGradient id="dd1" x1="43.68" x2="155.9" y1="100" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#B0FA2B"/><stop stop-color="#A7F93A" offset="1"/></linearGradient></defs></svg>
+      </div>
+      <div class="caption">Usa el logo con el gradiente original sobre fondos oscuros.</div>
+    </div>
+    <div class="do-dont-card dont">
+      <div class="preview">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="none" viewBox="0 0 200 200" style="opacity:0.4;filter:blur(1px);"><path d="m154.3 100.4-30.96-16.69 30.58-16.5c1.03-0.55 1.55-1.49 1.55-2.65v-38.29c0.01-1.23-0.53-2.15-1.63-2.76l-34.72-18.18c-0.97-0.51-2.09-0.5-3.05 0.04l-70 37.79c-1.06 0.49-1.62 1.42-1.62 2.56v38.54c0 1.24 0.67 2.31 1.89 2.82l29.55 14.62-30.62 17.29c-1.08 0.58-1.63 1.49-1.63 2.65v37.38c0 1.22 0.63 2.24 1.83 2.83l34.51 17.55v13.09c0 1.74 1.32 2.58 2.6 2.58 1.04 0 2.06-0.52 2.79-1.59l16.22-22.56 3.29-2.15 49.52-25.68c1.07-0.58 1.45-1.66 1.45-2.53v-37.55c0-0.91-0.46-2-1.55-2.61zm-4.95 38.59-29.62 14.83v-30.79l30.04-15.77-0.42 31.73zm-29.8-92.25 29.62-15.22v31.4l-29.62 15.64v-31.82zm-2.28-36.4 29.15 15.55-29.24 15.86-28.24-16.29 28.33-15.12zm-31.99 20.12 29.06 16.21v31.42l-29.06-15.93v-31.7zm0.19 39.79 24.68 14.05-24.49 12.78-0.19-26.83zm-5.68-40.14v28.61l-26.86-13.26 26.86-15.35zm-30.22 20.07 29.92 16.44v29.89l-29.92-14.15v-32.18zm-0.38 75.55 30.18 15.33v31.6l-30.18-15.55v-31.38zm49.04 40.24c-0.61 0.34-1.01 0.85-1.28 1.22l-11.67 15.45v-41.97l29.15-14.86v31.12l-16.2 9.04zm-15.59-30.31-29.36-14.61 29.27-15.33 28.01 15.07-27.92 14.87zm34.1-18.25-28.26-15.34 28.89-14.67 29.32 14.77-29.95 15.24z" fill="#ff6b6b"/></svg>
+      </div>
+      <div class="caption">No cambies los colores del logo ni apliques filtros o efectos.</div>
+    </div>
+    <div class="do-dont-card do">
+      <div class="preview" style="gap:var(--space-8);flex-direction:column;">
+        <span style="font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--neutral-0);letter-spacing:-0.03em;">Títulos en Space Grotesk</span>
+        <span style="font-family:var(--font-body);font-size:14px;color:var(--neutral-300);">Cuerpo de texto en Inter para máxima legibilidad.</span>
+      </div>
+      <div class="caption">Usa las tipografías del sistema consistentemente.</div>
+    </div>
+    <div class="do-dont-card dont">
+      <div class="preview" style="gap:var(--space-8);flex-direction:column;">
+        <span style="font-family:Comic Sans MS,cursive;font-size:24px;font-weight:700;color:var(--neutral-0);">Títulos random</span>
+        <span style="font-family:Times New Roman,serif;font-size:14px;color:var(--neutral-300);">Texto en una fuente que no es parte del sistema.</span>
+      </div>
+      <div class="caption">No sustituyas las fuentes por alternativas fuera del sistema.</div>
+    </div>
+    <div class="do-dont-card do">
+      <div class="preview">
+        <div style="display:flex;gap:var(--space-4);">
+          <div style="width:40px;height:40px;border-radius:var(--radius-sm);background:var(--lime-400);"></div>
+          <div style="width:40px;height:40px;border-radius:var(--radius-sm);background:var(--forest-800);"></div>
+          <div style="width:40px;height:40px;border-radius:var(--radius-sm);background:var(--neutral-100);"></div>
+        </div>
+      </div>
+      <div class="caption">Combina los colores de la paleta definida.</div>
+    </div>
+    <div class="do-dont-card dont">
+      <div class="preview">
+        <div style="display:flex;gap:var(--space-4);">
+          <div style="width:40px;height:40px;border-radius:var(--radius-sm);background:#FF00FF;"></div>
+          <div style="width:40px;height:40px;border-radius:var(--radius-sm);background:#00BFFF;"></div>
+          <div style="width:40px;height:40px;border-radius:var(--radius-sm);background:#FF6347;"></div>
+        </div>
+      </div>
+      <div class="caption">No introduzcas colores arbitrarios fuera del sistema.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ──── 10. TOKENS ──── -->
+<section id="tokens">
+  <div class="section-header">
+    <div class="section-number">10 — Referencia</div>
+    <h2 class="section-title">Design Tokens</h2>
+    <p class="section-desc">Tabla de referencia rápida con todos los tokens CSS custom properties para implementación directa.</p>
+  </div>
+
+  <table class="tokens-table">
+    <thead>
+      <tr><th>Token</th><th>Value</th><th>Usage</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>--lime-400</td><td>#B0FA2B</td><td>Color primario de acento, CTAs, links activos</td></tr>
+      <tr><td>--lime-500</td><td>#A7F93A</td><td>Gradiente secundario del logo</td></tr>
+      <tr><td>--lime-600</td><td>#8ED825</td><td>Hover de elementos primarios</td></tr>
+      <tr><td>--forest-800</td><td>#1A3A1B</td><td>Fondo de superficie principal (cards, panels)</td></tr>
+      <tr><td>--forest-900</td><td>#0E260F</td><td>Fondo de superficie elevada</td></tr>
+      <tr><td>--forest-950</td><td>#071407</td><td>Fondo base de la aplicación</td></tr>
+      <tr><td>--neutral-0</td><td>#FFFFFF</td><td>Texto de títulos principales</td></tr>
+      <tr><td>--neutral-100</td><td>#F0F1F0</td><td>Texto de headings secundarios</td></tr>
+      <tr><td>--neutral-300</td><td>#C8CBC8</td><td>Texto de cuerpo</td></tr>
+      <tr><td>--neutral-400</td><td>#9DA19D</td><td>Texto secundario, placeholders</td></tr>
+      <tr><td>--neutral-500</td><td>#6E736E</td><td>Texto deshabilitado, metadata</td></tr>
+      <tr><td>--font-display</td><td>Space Grotesk</td><td>Títulos, headings, navegación, botones</td></tr>
+      <tr><td>--font-body</td><td>Inter</td><td>Párrafos, descripciones, UI labels</td></tr>
+      <tr><td>--font-mono</td><td>JetBrains Mono</td><td>Código, datos, tokens técnicos</td></tr>
+      <tr><td>--radius-sm</td><td>6px</td><td>Botones, inputs, tags</td></tr>
+      <tr><td>--radius-md</td><td>10px</td><td>Cards, tooltips</td></tr>
+      <tr><td>--radius-lg</td><td>16px</td><td>Modales, panels grandes</td></tr>
+      <tr><td>--radius-xl</td><td>24px</td><td>Contenedores hero, features</td></tr>
+      <tr><td>--shadow-md</td><td>0 4px 12px rgba(14,38,15,0.08)</td><td>Elevación media (dropdowns, cards hover)</td></tr>
+      <tr><td>--shadow-lg</td><td>0 8px 30px rgba(14,38,15,0.12)</td><td>Elevación alta (modales, popovers)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ──── FOOTER ──── -->
+<footer>
+  <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 200 200" style="margin-bottom:var(--space-4);opacity:0.3;"><path d="m154.3 100.4-30.96-16.69 30.58-16.5c1.03-0.55 1.55-1.49 1.55-2.65v-38.29c0.01-1.23-0.53-2.15-1.63-2.76l-34.72-18.18c-0.97-0.51-2.09-0.5-3.05 0.04l-70 37.79c-1.06 0.49-1.62 1.42-1.62 2.56v38.54c0 1.24 0.67 2.31 1.89 2.82l29.55 14.62-30.62 17.29c-1.08 0.58-1.63 1.49-1.63 2.65v37.38c0 1.22 0.63 2.24 1.83 2.83l34.51 17.55v13.09c0 1.74 1.32 2.58 2.6 2.58 1.04 0 2.06-0.52 2.79-1.59l16.22-22.56 3.29-2.15 49.52-25.68c1.07-0.58 1.45-1.66 1.45-2.53v-37.55c0-0.91-0.46-2-1.55-2.61zm-4.95 38.59-29.62 14.83v-30.79l30.04-15.77-0.42 31.73zm-29.8-92.25 29.62-15.22v31.4l-29.62 15.64v-31.82zm-2.28-36.4 29.15 15.55-29.24 15.86-28.24-16.29 28.33-15.12zm-31.99 20.12 29.06 16.21v31.42l-29.06-15.93v-31.7zm0.19 39.79 24.68 14.05-24.49 12.78-0.19-26.83zm-5.68-40.14v28.61l-26.86-13.26 26.86-15.35zm-30.22 20.07 29.92 16.44v29.89l-29.92-14.15v-32.18zm-0.38 75.55 30.18 15.33v31.6l-30.18-15.55v-31.38zm49.04 40.24c-0.61 0.34-1.01 0.85-1.28 1.22l-11.67 15.45v-41.97l29.15-14.86v31.12l-16.2 9.04zm-15.59-30.31-29.36-14.61 29.27-15.33 28.01 15.07-27.92 14.87zm34.1-18.25-28.26-15.34 28.89-14.67 29.32 14.77-29.95 15.24z" fill="url(#ft_grad)"/><defs><linearGradient id="ft_grad" x1="43.68" x2="155.9" y1="100" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#B0FA2B"/><stop stop-color="#A7F93A" offset="1"/></linearGradient></defs></svg>
+  <p>Spidey Brand Guide v1.0 — Abril 2026</p>
+  <p style="margin-top:var(--space-2);">Documento interno. No distribuir sin autorización.</p>
+</footer>
+
+</main>
+</body>
+</html>

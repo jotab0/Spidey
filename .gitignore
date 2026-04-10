@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# here.now local state (contains claim tokens)
+.herenow/
+
+# Node
+node_modules/
+dist/
+
+# Editors
+.vscode/
+.idea/
